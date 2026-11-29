@@ -388,4 +388,4 @@ Changes: `contact/resume.pdf` rebuilt from a new source, `scripts/resume/resume.
 | 3 | contact/resume.pdf, links and fonts | Verifier: 5 link targets placed over the right words; all fonts embedded | VERIFIED |
 | 4 | New claims vs config/content.json | Verifier: each claim is backed by a content.json entry. "Completed" ARENA 9.0 rests on the user's word | VERIFIED |
 
-Not committed or pushed.
+Live after push: commit 593c016 (HEAD == origin/main). curl of https://www.unrulyabstractions.com/contact/resume.pdf served the new file on the second poll: sha256 equal to the local file. VERIFIED
