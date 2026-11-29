@@ -376,3 +376,16 @@ Changes: `pdfs/wanderings.pdf` replaced by a build that fixes print defects four
 | 3 | Independent verifier agent | Started on this build after the push. Its result is logged in the paper's `VERIFICATION_LOG.md` | UNVERIFIED at push time |
 
 Live after push: commit 473e13d (HEAD == origin/main). curl of https://unrulyabstractions.com/pdfs/wanderings.pdf (301 to www), which served the new file on the fourth poll: 200, 1,250,274 bytes, sha256 equal to the local file, 63 pages. VERIFIED
+
+## 2026-11-28: Resume update (AE Studio role, ARENA 9.0, latest research)
+
+Changes: `contact/resume.pdf` rebuilt from a new source, `scripts/resume/resume.html`, rendered with headless Chrome. The Google Doc behind the old PDF was not found in Drive. Added "Alignment Scientist/Engineer @ AE Studio, Starting January 2027" (title and start date from the offer letter). Independent Researcher stays "June 2025 – Present". Two old research bullets were replaced by three: differential-treatment audits and secret loyalties, persona space and temporal preference, and ARENA 9.0 with its capstone.
+
+| # | Output | How verified | Result |
+|---|--------|--------------|--------|
+| 1 | contact/resume.pdf, layout | 1 page, letter. Viewed the 110 dpi render. All five dates start at x=432.0pt (pdftotext -bbox). The verifier found Niantic's date misaligned in the first build; the fix was re-measured and viewed | VERIFIED |
+| 2 | contact/resume.pdf, wording | Verifier: a word diff against the old PDF shows only the intended changes | VERIFIED |
+| 3 | contact/resume.pdf, links and fonts | Verifier: 5 link targets placed over the right words; all fonts embedded | VERIFIED |
+| 4 | New claims vs config/content.json | Verifier: each claim is backed by a content.json entry. "Completed" ARENA 9.0 rests on the user's word | VERIFIED |
+
+Not committed or pushed.
