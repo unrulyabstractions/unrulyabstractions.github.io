@@ -430,3 +430,18 @@ Changes, in two commits. `4a235f7`: Breaking Character and the IDT paper carry a
 | 9 | pdfs/temporalpref.pdf, .DS_Store, img/.DS_Store | Already modified in the working tree before these changes. Not part of them, left uncommitted | UNTOUCHED |
 
 Live after push: commit 53ec74a (HEAD == origin/main). At 03:05 UTC on 2026-12-10, curl with a cache-busting query served `index.html`, `all.html`, `interpretability.html`, `differentialtreatment.html`, the four landing pages, the three PDFs and the IDT card image, each 200 and byte-identical to the local file. The live homepage holds the three tag links. VERIFIED
+
+
+## 2026-12-09: the IDT paper's PDF is pdfs/covert_differential_treatment.pdf
+
+Changes, commit `ca29346`: `pdfs/instrumental_differential_treatment.pdf` is renamed to `pdfs/covert_differential_treatment.pdf` (git rename, same bytes). The entry in `config/content.json` names it with a new optional field, `pdfFile`. The landing page keeps its address, `papers/instrumental_differential_treatment.html`. Four scripts read `pdfFile`: the page generator, the homepage generator, the sitemap and the Scholar validator.
+
+| # | Output | How verified | Result |
+|---|--------|--------------|--------|
+| 1 | The renamed PDF | Bytes equal to the paper's build (cmp). 76 pages | VERIFIED |
+| 2 | Every link to it | Read every changed line of the staged files: the "pdf" link in `all.html` and `differentialtreatment.html`; `citation_pdf_url`, the JSON-LD `contentUrl` and the View PDF button on the landing page; the `loc` in `sitemap.xml`. No generated file names the old path | VERIFIED |
+| 3 | Other papers | The other nine entries have no `pdfFile`, and their pages and sitemap lines regenerate with no diff | VERIFIED |
+| 4 | Validator | The deploy's validator finds the renamed PDF and reports the same four size warnings as before | VERIFIED |
+| 5 | The old address | Nothing redirects a PDF on GitHub Pages, so links to the old PDF address break. No file in the site or in the paper sources names it | KNOWN |
+
+Live after push: commit ca29346 (HEAD == origin/main). At 03:25 UTC on 2026-12-10 the new address served 200, 5,981,140 bytes, byte-identical to the local file, 76 pages, with the paper's title in its metadata. The old address served 404. The landing page, `all.html`, `differentialtreatment.html`, `sitemap.xml` and `index.html` were byte-identical to the local files. VERIFIED
