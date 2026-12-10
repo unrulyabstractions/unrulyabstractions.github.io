@@ -556,3 +556,11 @@ The owner asked that the paper's text lose the verbosity agents had added, and t
 | `npm run deploy` | Exit 0. It changed no generated page. The two size warnings from before stand. | VERIFIED |
 | The live file | A plain request at 06:11 UTC on 2026-12-10 returned 200 and a file byte-identical to the repo's. The landing page answers 200 and links to it. | VERIFIED |
 | Not part of this change | `pdfs/idt.pdf`, `pdfs/idt_technical_supplement.pdf` and `pdfs/instrumental_differential_treatment.pdf` are deleted in the working folder and still in the repo. `pdfs/temporalpref.pdf` and two `.DS_Store` files are modified. None is committed here. | UNVERIFIED (left as found) |
+
+Update, the same night: an independent check of the paper found that the cut had dropped facts the paper needs (the scope of its headline claim, the definition of a null control, where a roster comes from, the judge's level per condition). The paper repo's commit `cfeb354` restores them, and commit `b701ab6` here replaces the PDF again.
+
+| Output | How verified | Result |
+|---|---|---|
+| `pdfs/covert_differential_treatment.pdf` | It is `papers/arxiv/cdt.pdf`, the PDF that the arXiv bundle `cdt.zip` (sha256 `9ac1d6e0d257`) compiles to: 5,979,631 bytes, 76 pages, sha256 `c84378488759`, every font embedded, "IASEAI" 0 times, "??" 0 times. Its words equal the camera-ready build's except the venue notice and the acknowledgement. | VERIFIED |
+| `npm run deploy` | Exit 0. It changed no generated page. | VERIFIED |
+| The live file | A plain request at 06:19 UTC on 2026-12-10 returned 200 and a file byte-identical to the repo's. A request one minute earlier still returned the file of `b58d4c3`. | VERIFIED |
