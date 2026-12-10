@@ -405,3 +405,28 @@ Changes: `pdfs/peer_pressure.pdf` is the user's Overleaf build of 17:54 today (d
 | 7 | pdfs/temporalpref.pdf | Already modified in the working tree before this change. Not part of it, left uncommitted | UNTOUCHED |
 
 Live after push: commit 1d4e5c4 (HEAD == origin/main). curl of https://www.unrulyabstractions.com/pdfs/peer_pressure.pdf served the file on the third poll: 200, 10,517,953 bytes, sha256 equal to the local file, 30 pages. The landing page answers 200 with four `citation_author` tags, and the homepage lists the paper. VERIFIED
+
+
+## 2026-12-09: venue links, three paper updates
+
+Changes, in two commits. `4a235f7`: Breaking Character and the IDT paper carry an "IASEAI '27" tag that links to the conference page, in place of "preprint". `53ec74a`: the Breaking Character, IDT and Homogenization PDFs are the current builds; the IDT entry takes the paper's new title, a description from its abstract, new keywords and its new Figure 1 as the card image; Temporal Preference gains a "BlackboxNLP '26" tag that links to the workshop's accepted papers. `venueUrl` in `config/content.json` is one URL for every tag of an entry, or an object that maps a tag to its URL.
+
+| PDF | Source | Pages | Bytes |
+|---|---|---|---|
+| pdfs/breaking_character.pdf | The preprint build (AAAI kit, no copyright slug), then Ghostscript `/ebook` at PDF 1.5 | 45 | 4,920,174 |
+| pdfs/instrumental_differential_treatment.pdf | The paper's own build, copied by bytes | 76 | 5,981,140 |
+| pdfs/homogenization.pdf | The preprint build (acmart `nonacm`, author shown) | 83 | 4,347,146 |
+
+| # | Output | How verified | Result |
+|---|--------|--------------|--------|
+| 1 | Tag links, homepage | Read every changed line of the staged `index.html`. Viewed the homepage in headless Chrome after each commit: two IASEAI '27 tags, one BlackboxNLP '26 tag, the other rows unchanged | VERIFIED |
+| 2 | Tag links, list and landing pages | Read every changed line of `all.html`, `interpretability.html`, `differentialtreatment.html`, `papers/temporalpref.html`. Viewed the Breaking Character, IDT and Temporal Preference landing pages in headless Chrome | VERIFIED |
+| 3 | The link targets | Both answer 200. The BlackboxNLP page lists the paper under its title with seven authors. The IASEAI page renders by script, so its text was not read | VERIFIED |
+| 4 | pdfs/breaking_character.pdf | The uncompressed preprint was built from the arXiv bundle and checked there. After compression: 45 pages, the same characters in the text layer, all fonts embedded. Rendered all 45 pages of both at 100 dpi; the page that differs most was viewed side by side, and one figure at 220 dpi. All 45 pages viewed on three contact sheets | VERIFIED |
+| 5 | pdfs/instrumental_differential_treatment.pdf | Bytes equal to the paper's build. All 76 pages viewed on six contact sheets, pages 1 and 3 at reading size: new title, two authors, IASEAI '27 notice | VERIFIED |
+| 6 | pdfs/homogenization.pdf | All 83 pages pixel-identical at 60 dpi to the preprint build, whose 83 pages were viewed on four contact sheets. Page 1 of the served file viewed: named author, no ACM rights block | VERIFIED |
+| 7 | IDT entry | Title equals the PDF's title. Description written from the paper's abstract. Card image is Figure 1 cropped from page 3 at 300 dpi, viewed | VERIFIED |
+| 8 | PDF sizes | Breaking Character and Homogenization are under 5 MB. IDT is 5.70 MiB: its figures are vector, so the Ghostscript recipe saves almost nothing. The validator still warns on four PDFs (IDT, xenoreprod, temporalpref, peer_pressure) | KNOWN |
+| 9 | pdfs/temporalpref.pdf, .DS_Store, img/.DS_Store | Already modified in the working tree before these changes. Not part of them, left uncommitted | UNTOUCHED |
+
+Live after push: commit 53ec74a (HEAD == origin/main). At 03:05 UTC on 2026-12-10, curl with a cache-busting query served `index.html`, `all.html`, `interpretability.html`, `differentialtreatment.html`, the four landing pages, the three PDFs and the IDT card image, each 200 and byte-identical to the local file. The live homepage holds the three tag links. VERIFIED
