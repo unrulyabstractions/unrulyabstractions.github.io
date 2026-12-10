@@ -532,3 +532,14 @@ The `verifier` agent checked the live site at commit `54e41ea` with plain reques
 | 7 | No link to the old pages | 0 in all 21 tracked HTML files, fetched live. The versions before the merge had 4 per old page | VERIFIED |
 
 Two remarks of the agent stand. The paper prints a leftover sentence on page 25 ("so here is its twin:"), which comes from the authors' source and is reported to the owner. `GOOGLE_SCHOLAR_OPTIMIZATION.md`, a report of 2026-11-28, still names `papers/xenoreprod.html`; that address now redirects.
+
+## 2026-12-09: the CDT PDF in its preprint form
+
+The owner asked for a preprint of the covert differential treatment paper that does not mention IASEAI. The owner also pointed at two appendix headings that still carried the old name. `pdfs/covert_differential_treatment.pdf` is now the arXiv bundle's PDF (commit `6bd2750`). The listing keeps its "IASEAI '27" tag.
+
+| Output | How verified | Result |
+|---|---|---|
+| The file replaced | Before the copy it equalled the bundle PDF I placed earlier today, byte for byte. | VERIFIED |
+| `pdfs/covert_differential_treatment.pdf` | 5,981,049 bytes, 76 pages, sha256 `d57ad34a6f40`. It equals `papers/arxiv/cdt.pdf`, whose checks are logged in `papers/arxiv/VERIFICATION_LOG.md`. | VERIFIED |
+| `npm run deploy` | Exit 0. It changed no generated page. The two size warnings from before stand: this PDF and `temporalpref.pdf` are above 5 MB. | VERIFIED |
+| The live file | Two plain requests at 05:15 UTC on 2026-12-10 returned 200 and a file byte-identical to the repo's. Its page 1 notice reads "Preprint." and its text holds "IASEAI" 0 times. Its appendix headings read "B. Covert differential treatment" and "C. Our model organism of covert differential treatment". The landing page answers 200 and links to it. | VERIFIED |
