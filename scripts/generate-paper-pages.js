@@ -187,7 +187,9 @@ function generatePaperHTML(paper) {
   const schemaDate = formatSchemaDate(date);
   const displayDate = formatDisplayDate(date);
 
-  const pdfUrl = `${BASE_URL}/pdfs/${filename}.pdf`;
+  // The PDF is pdfs/<filename>.pdf unless the entry names another file with pdfFile.
+  const pdfName = paper.pdfFile || filename;
+  const pdfUrl = `${BASE_URL}/pdfs/${pdfName}.pdf`;
   const pageUrl = `${BASE_URL}/papers/${filename}.html`;
 
   // Co-authored papers list every author in "authors"; the default is sole authorship.
@@ -349,7 +351,7 @@ ${dcCreators}
         </div>` : ''}
         <div class="links">${onArxiv || paper.noPdf ? `
             <a href="${externalUrl}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">${externalLabel}</a>` : `
-            <a href="${paper.pdfUrl || `../pdfs/${filename}.pdf`}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">View PDF</a>${externalUrl ? `
+            <a href="${paper.pdfUrl || `../pdfs/${pdfName}.pdf`}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">View PDF</a>${externalUrl ? `
             <a href="${externalUrl}" class="btn" target="_blank" rel="noopener noreferrer">${externalLabel}</a>` : ''}`}${slides ? `
             <a href="${slides}" class="btn" target="_blank" rel="noopener noreferrer">View Slides</a>` : ''}
             <a href="../" class="btn btn-plain">Back to Home</a>

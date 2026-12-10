@@ -134,7 +134,7 @@ function generateSitemap(papers) {
   sortedPapers.forEach((paper) => {
     const lastmod = formatDate(paper.date);
     xml += `    <url>
-        <loc>${BASE_URL}/pdfs/${paper.filename}.pdf</loc>
+        <loc>${BASE_URL}/pdfs/${paper.pdfFile || paper.filename}.pdf</loc>
         <lastmod>${lastmod}</lastmod>
         <changefreq>never</changefreq>
         <priority>0.7</priority>
@@ -184,7 +184,7 @@ function main() {
     papers.forEach((paper) => {
       console.log(`   - ${paper.displayName || paper.filename}`);
       console.log(`     HTML: ${BASE_URL}/papers/${paper.filename}.html`);
-      console.log(`     PDF:  ${BASE_URL}/pdfs/${paper.filename}.pdf`);
+      console.log(`     PDF:  ${BASE_URL}/pdfs/${paper.pdfFile || paper.filename}.pdf`);
     });
 
     console.log('\n✨ Done!');

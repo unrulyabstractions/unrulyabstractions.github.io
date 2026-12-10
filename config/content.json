@@ -1,5 +1,5 @@
 {
-  "_comment": "Content configuration for Unruly Abstractions website. Papers and notes keep a 'topic' field for the legacy topic pages (llmbias.html, interpretability.html, differentialtreatment.html). The homepage is generated from 'threads': each thread names its members by paper 'filename' or note 'id'. 'venue' overrides the badge shown for an entry; otherwise it is derived from the url (arXiv, LessWrong) or defaults to preprint. 'venueUrl' makes the badge a link to the venue's page: one URL for every badge of the entry, or an object that maps a badge to its URL. Run scripts/generate-homepage.js (or npm run deploy) after editing.",
+  "_comment": "Content configuration for Unruly Abstractions website. Papers and notes keep a 'topic' field for the legacy topic pages (llmbias.html, interpretability.html, differentialtreatment.html). The homepage is generated from 'threads': each thread names its members by paper 'filename' or note 'id'. 'venue' overrides the badge shown for an entry; otherwise it is derived from the url (arXiv, LessWrong) or defaults to preprint. 'venueUrl' makes the badge a link to the venue's page: one URL for every badge of the entry, or an object that maps a badge to its URL. 'pdfFile' names the PDF in pdfs/ when it is not <filename>.pdf. Run scripts/generate-homepage.js (or npm run deploy) after editing.",
   "about": {
     "name": "unruly abstractions",
     "interests": "interpretability · evals · llm bias",
@@ -168,6 +168,7 @@
     },
     {
       "filename": "instrumental_differential_treatment",
+      "pdfFile": "covert_differential_treatment",
       "displayName": "Towards Discovering Covert Differential Treatment in Language Models Against a Baseline",
       "authors": [
         "Ian Rios-Sialer",

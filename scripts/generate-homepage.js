@@ -151,7 +151,7 @@ function rowLinks(entry) {
   const onArxiv = (entry.url || '').includes('arxiv.org');
   if (entry.filename) {
     if (!onArxiv && !entry.noPdf) {
-      links.push({ label: 'pdf', href: entry.pdfUrl || `pdfs/${entry.filename}.pdf` });
+      links.push({ label: 'pdf', href: entry.pdfUrl || `pdfs/${entry.pdfFile || entry.filename}.pdf` });
     }
     if (entry.url && titleHref(entry) !== entry.url) {
       links.push({ label: urlChipLabel(entry.url), href: entry.url });

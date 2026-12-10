@@ -165,7 +165,7 @@ function main() {
 
     // Validate PDF
     log('\n📄 PDF File:', 'cyan');
-    const pdfValid = validatePDF(filename);
+    const pdfValid = validatePDF(paper.pdfFile || filename);
     if (!pdfValid) totalWarnings++;
   });
 
