@@ -476,6 +476,6 @@ The entry's abstract line and keywords still named instrumental differential tre
 | 3 | `pdfs/covert_differential_treatment.pdf`, `pdfs/instrumental_differential_treatment.pdf` | Both byte-identical to the arXiv bundle's build (`cdt.pdf`, 5,981,138 bytes, sha256 `f4e0fb77fa03`): 76 pages, four link targets with the new address, none with the old | VERIFIED |
 | 4 | Live, plain requests | Both page addresses, both PDF addresses, both figure addresses, `index.html`, `all.html`, `differentialtreatment.html` and `sitemap.xml` answer 200 and equal the repo's files byte for byte | VERIFIED |
 | 5 | The page a browser shows | The old page address opened in headless Chrome on the live site and viewed: new title, IASEAI '27 tag, the new abstract line, the View PDF button | VERIFIED |
-| 6 | Independent verifier | Running when this was written | UNVERIFIED until its result is recorded below |
+| 6 | Independent verifier | The `verifier` agent requested the live files plainly and compared bytes: both PDF addresses equal the bundle's build, the new page answers 200 and its View PDF target answers 200, its abstract line holds no "instrumental", the old page redirects, every link on the three list pages points at the new page, and the seven live files equal the repo's HEAD. The server sends `max-age=600`. It did not use a browser | VERIFIED |
 
 Live after push: commit d86a405 (HEAD == origin/main), checked at 03:53 UTC on 2026-12-10 without cache-busting queries. VERIFIED
