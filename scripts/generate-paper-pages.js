@@ -365,6 +365,26 @@ ${dcCreators}
 /**
  * Main function
  */
+/** The page left at a paper's former address: it sends the reader to the paper's page. */
+function generateRedirectHTML(paper) {
+  const target = `${paper.filename}.html`;
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>${paper.displayName || paper.filename} | Unruly Abstractions</title>
+    <link rel="canonical" href="${BASE_URL}/papers/${target}">
+    <meta name="robots" content="noindex">
+    <meta http-equiv="refresh" content="0; url=${target}">
+    <script>location.replace('${target}' + location.hash);</script>
+</head>
+<body>
+    <p>This page moved to <a href="${target}">${BASE_URL}/papers/${target}</a>.</p>
+</body>
+</html>
+`;
+}
+
 function main() {
   console.log('🚀 Generating paper landing pages from content.json...\n');
 
@@ -413,6 +433,10 @@ function main() {
       fs.writeFileSync(htmlPath, html, 'utf8');
       console.log(`✅ Generated: papers/${filename}.html`);
       successCount++;
+      (paper.aliases || []).forEach((alias) => {
+        fs.writeFileSync(path.join(PAPERS_DIR, `${alias}.html`), generateRedirectHTML(paper), 'utf8');
+        console.log(`↪️  Redirect:  papers/${alias}.html -> papers/${filename}.html`);
+      });
     } catch (error) {
       console.error(`❌ Error generating ${filename}.html:`, error.message);
       errorCount++;
