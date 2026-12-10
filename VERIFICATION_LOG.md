@@ -463,3 +463,19 @@ Changes, commit `0675cd9`: the paper's `filename` is `covert_differential_treatm
 | 6 | The served files | Both PDF addresses and both figure addresses serve the repo's files byte for byte. The served PDF has 76 pages and the text of the paper's own build | VERIFIED |
 
 Live after push: commit 0675cd9 (HEAD == origin/main), checked at 03:37 UTC on 2026-12-10 without cache-busting queries. VERIFIED
+
+
+## 2026-12-09: the CDT paper's abstract line and its PDF with the repo's new address
+
+The entry's abstract line and keywords still named instrumental differential treatment; we wrote that line in commit `53ec74a`, and the user flagged it. Commit `490cc26` describes the paper by covert differential treatment, as its title does. The user also renamed the paper's code repo to `github.com/unrulyabstractions/towards-covert-differential-treatment`. Commit `d86a405` puts the rebuilt PDF, which links the new address, at both PDF addresses.
+
+| # | Output | How verified | Result |
+|---|--------|--------------|--------|
+| 1 | `config/content.json`, the paper's entry | Read back after the edit: new `description` and `keywords`. Every changed line of the staged pages read: the landing page, `all.html` and `differentialtreatment.html` change only in that line and in the keyword and description meta tags | VERIFIED |
+| 2 | The word "instrumental" | Zero times on the paper's landing page, local and live. On the list pages it remains only in the separate entry "Secret Loyalties as Instrumental Differential Treatment", which is that work's title | VERIFIED |
+| 3 | `pdfs/covert_differential_treatment.pdf`, `pdfs/instrumental_differential_treatment.pdf` | Both byte-identical to the arXiv bundle's build (`cdt.pdf`, 5,981,138 bytes, sha256 `f4e0fb77fa03`): 76 pages, four link targets with the new address, none with the old | VERIFIED |
+| 4 | Live, plain requests | Both page addresses, both PDF addresses, both figure addresses, `index.html`, `all.html`, `differentialtreatment.html` and `sitemap.xml` answer 200 and equal the repo's files byte for byte | VERIFIED |
+| 5 | The page a browser shows | The old page address opened in headless Chrome on the live site and viewed: new title, IASEAI '27 tag, the new abstract line, the View PDF button | VERIFIED |
+| 6 | Independent verifier | Running when this was written | UNVERIFIED until its result is recorded below |
+
+Live after push: commit d86a405 (HEAD == origin/main), checked at 03:53 UTC on 2026-12-10 without cache-busting queries. VERIFIED
