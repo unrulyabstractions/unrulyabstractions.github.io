@@ -543,3 +543,16 @@ The owner asked for a preprint of the covert differential treatment paper that d
 | `pdfs/covert_differential_treatment.pdf` | 5,981,049 bytes, 76 pages, sha256 `d57ad34a6f40`. It equals `papers/arxiv/cdt.pdf`, whose checks are logged in `papers/arxiv/VERIFICATION_LOG.md`. | VERIFIED |
 | `npm run deploy` | Exit 0. It changed no generated page. The two size warnings from before stand: this PDF and `temporalpref.pdf` are above 5 MB. | VERIFIED |
 | The live file | Two plain requests at 05:15 UTC on 2026-12-10 returned 200 and a file byte-identical to the repo's. Its page 1 notice reads "Preprint." and its text holds "IASEAI" 0 times. Its appendix headings read "B. Covert differential treatment" and "C. Our model organism of covert differential treatment". The landing page answers 200 and links to it. | VERIFIED |
+
+## 2026-12-09: the CDT PDF with the cleaned abstract
+
+The owner asked that the paper's text lose the verbosity agents had added, and that the site and GitHub follow every change to the paper ("update in site and githun always!"). `pdfs/covert_differential_treatment.pdf` is the preprint form of the paper's sources at commit `686ad67` of the paper repo (commit `b58d4c3` here). The abstract, the introduction and the Figure 3 caption changed; every other page of the appendices has the same text.
+
+| Output | How verified | Result |
+|---|---|---|
+| The file replaced | Before the copy it had sha256 `d57ad34a6f40`, the file of the entry above. A copy is in the session's scratch folder. | VERIFIED |
+| The build | The bundle script of the entry above, run from a scratch folder on `papers/cdt`: exit 0, the zip compiles alone to 76 pages, every page pixel-identical to its reference. Docker was not running, so the TeX Live 2025 check was skipped; no arXiv bundle was kept. | VERIFIED |
+| `pdfs/covert_differential_treatment.pdf` | 5,979,486 bytes, 76 pages, sha256 `d214f564af2e`, 24 of 24 fonts embedded. Its words equal the camera-ready build's except the venue notice and the acknowledgement. "IASEAI" 0 times, "??" 0 times. I viewed page 1: notice "Preprint.", the new abstract. | VERIFIED |
+| `npm run deploy` | Exit 0. It changed no generated page. The two size warnings from before stand. | VERIFIED |
+| The live file | A plain request at 06:11 UTC on 2026-12-10 returned 200 and a file byte-identical to the repo's. The landing page answers 200 and links to it. | VERIFIED |
+| Not part of this change | `pdfs/idt.pdf`, `pdfs/idt_technical_supplement.pdf` and `pdfs/instrumental_differential_treatment.pdf` are deleted in the working folder and still in the repo. `pdfs/temporalpref.pdf` and two `.DS_Store` files are modified. None is committed here. | UNVERIFIED (left as found) |
