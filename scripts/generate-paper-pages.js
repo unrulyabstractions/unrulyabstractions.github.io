@@ -177,6 +177,9 @@ function generatePaperHTML(paper) {
             : 'View Publication';
   const tint = paper.image ? pastelTint(paper.image) : '#EBEDFB';
   const venueTags = Array.isArray(paper.venue) ? paper.venue : paper.venue ? [paper.venue] : [];
+  // venueUrl is one URL for every tag, or an object that maps a tag to its URL.
+  const venueHref = tag =>
+    !paper.venueUrl ? '' : typeof paper.venueUrl === 'string' ? paper.venueUrl : paper.venueUrl[tag] || '';
   const keywords = paper.keywords || `AI Safety, ${titleCase(category)}`;
   const description = paper.description || `Research paper on ${category}`;
 
@@ -335,8 +338,8 @@ ${dcCreators}
         <div class="meta">
             <span>${byline}</span>${date ? `
             <span>${displayDate}</span>` : ''}
-            <span>${titleCase(category)}</span>${venueTags.map(v => paper.venueUrl ? `
-            <a class="venue" href="${paper.venueUrl}" target="_blank" rel="noopener noreferrer">${v}</a>` : `
+            <span>${titleCase(category)}</span>${venueTags.map(v => venueHref(v) ? `
+            <a class="venue" href="${venueHref(v)}" target="_blank" rel="noopener noreferrer">${v}</a>` : `
             <span class="venue">${v}</span>`).join('')}
         </div>
         ${paper.image ? `<div class="figure"><img src="../${versionedImage(paper.image)}" alt="Figure from ${displayName}"></div>

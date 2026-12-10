@@ -99,14 +99,25 @@ function venueList(entry) {
 }
 
 /**
- * Venue tags as HTML. An entry with `venueUrl` links its tags to the venue's
- * page; the others stay plain labels.
+ * The link of one venue tag, or '' for a plain label. `venueUrl` is either one
+ * URL for every tag of the entry, or an object that maps a tag to its URL.
  */
+function venueHref(entry, tag) {
+  const url = entry.venueUrl;
+  if (!url) return '';
+  if (typeof url === 'string') return url;
+  return url[tag] || '';
+}
+
+/** Venue tags as HTML. A tag with a link is an anchor; the others are plain labels. */
 function venueTagsHTML(entry, cls) {
   return venueList(entry)
-    .map(v => entry.venueUrl
-      ? `<a class="${cls}" href="${esc(entry.venueUrl)}"${linkAttrs(entry.venueUrl)}>${esc(v)}</a>`
-      : `<span class="${cls}">${esc(v)}</span>`)
+    .map(v => {
+      const href = venueHref(entry, v);
+      return href
+        ? `<a class="${cls}" href="${esc(href)}"${linkAttrs(href)}>${esc(v)}</a>`
+        : `<span class="${cls}">${esc(v)}</span>`;
+    })
     .join('');
 }
 

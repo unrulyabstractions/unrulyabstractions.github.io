@@ -1,5 +1,5 @@
 {
-  "_comment": "Content configuration for Unruly Abstractions website. Papers and notes keep a 'topic' field for the legacy topic pages (llmbias.html, interpretability.html, differentialtreatment.html). The homepage is generated from 'threads': each thread names its members by paper 'filename' or note 'id'. 'venue' overrides the badge shown for an entry; otherwise it is derived from the url (arXiv, LessWrong) or defaults to preprint. 'venueUrl' makes the badge a link to the venue's page. Run scripts/generate-homepage.js (or npm run deploy) after editing.",
+  "_comment": "Content configuration for Unruly Abstractions website. Papers and notes keep a 'topic' field for the legacy topic pages (llmbias.html, interpretability.html, differentialtreatment.html). The homepage is generated from 'threads': each thread names its members by paper 'filename' or note 'id'. 'venue' overrides the badge shown for an entry; otherwise it is derived from the url (arXiv, LessWrong) or defaults to preprint. 'venueUrl' makes the badge a link to the venue's page: one URL for every badge of the entry, or an object that maps a badge to its URL. Run scripts/generate-homepage.js (or npm run deploy) after editing.",
   "about": {
     "name": "unruly abstractions",
     "interests": "interpretability · evals · llm bias",
@@ -121,9 +121,13 @@
       "description": "Causally localizes a subgraph for temporal preference in a distilled LLM (Qwen3-4B-Instruct-2507) using gradient attribution and activation patching, with steering vectors as suggestive control",
       "image": "img/figs/temporalpref.png",
       "venue": [
+        "BlackboxNLP '26",
         "AISC",
         "SPAR"
-      ]
+      ],
+      "venueUrl": {
+        "BlackboxNLP '26": "https://blackboxnlp.github.io/2026/accepted_papers/"
+      }
     },
     {
       "filename": "differential_treatment",
@@ -164,7 +168,7 @@
     },
     {
       "filename": "instrumental_differential_treatment",
-      "displayName": "Discovering Instrumental Differential Treatment in Language Models",
+      "displayName": "Towards Discovering Covert Differential Treatment in Language Models Against a Baseline",
       "authors": [
         "Ian Rios-Sialer",
         "Eli Wang"
@@ -174,8 +178,8 @@
       "date": "2026-10-04",
       "venue": "IASEAI '27",
       "venueUrl": "https://www.iaseai.org/our-programs/iaseai27",
-      "keywords": "AI Safety, Instrumental Differential Treatment, Secret Loyalties, Manipulation, Model Organisms, Auditing, Helper LLMs, LLMs",
-      "description": "Formalizes instrumental differential treatment and gives a pipeline in which helper LLMs propose user groups, probing prompts and judges, then recover the groups a target model treats differently and the behaviors that separate them",
+      "keywords": "AI Safety, Alignment Auditing, Differential Treatment, Instrumental Differential Treatment, Secret Loyalties, Manipulation, Model Organisms, Helper LLMs, LLM Evaluation",
+      "description": "Defines instrumental differential treatment and presents a pipeline in which helper LLMs elicit user groups, write probing prompts and conjecture hypotheses, and a judge LLM scores the replies; a test against a baseline model then detects group-dependent behavior in published organisms with secret loyalties, contextual optimism and third-party steering",
       "image": "img/figs/instrumental_differential_treatment.png"
     },
     {
