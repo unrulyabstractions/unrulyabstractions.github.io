@@ -179,8 +179,8 @@
       "date": "2026-10-04",
       "venue": "IASEAI '27",
       "venueUrl": "https://www.iaseai.org/our-programs/iaseai27",
-      "keywords": "AI Safety, Alignment Auditing, Differential Treatment, Instrumental Differential Treatment, Secret Loyalties, Manipulation, Model Organisms, Helper LLMs, LLM Evaluation",
-      "description": "Defines instrumental differential treatment and presents a pipeline in which helper LLMs elicit user groups, write probing prompts and conjecture hypotheses, and a judge LLM scores the replies; a test against a baseline model then detects group-dependent behavior in published organisms with secret loyalties, contextual optimism and third-party steering",
+      "keywords": "AI Safety, Alignment Auditing, Covert Differential Treatment, Differential Treatment, Secret Loyalties, Manipulation, Model Organisms, Helper LLMs, LLM Evaluation",
+      "description": "Presents a pipeline that discovers covert differential treatment, group-dependent behavior that no single reply reveals: helper LLMs elicit user groups, write probing prompts and conjecture hypotheses, and a judge LLM scores the replies; a test against a baseline model then detects such behavior in published organisms with secret loyalties, contextual optimism and third-party steering",
       "image": "img/figs/covert_differential_treatment.png"
     },
     {
