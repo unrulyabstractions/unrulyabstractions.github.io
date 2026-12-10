@@ -445,3 +445,21 @@ Changes, commit `ca29346`: `pdfs/instrumental_differential_treatment.pdf` is ren
 | 5 | The old address | Nothing redirects a PDF on GitHub Pages, so links to the old PDF address break. No file in the site or in the paper sources names it | KNOWN |
 
 Live after push: commit ca29346 (HEAD == origin/main). At 03:25 UTC on 2026-12-10 the new address served 200, 5,981,140 bytes, byte-identical to the local file, 76 pages, with the paper's title in its metadata. The old address served 404. The landing page, `all.html`, `differentialtreatment.html`, `sitemap.xml` and `index.html` were byte-identical to the local files. VERIFIED
+
+
+## 2026-12-09: the IDT paper's rename finished, old addresses kept
+
+What went wrong in the entry above. Commit `ca29346` renamed only the PDF and removed the old PDF address. A browser that held the landing page from before the rename (the site sends `max-age=600`) had a View PDF button that pointed at a missing file. The user met this. Our live check used a cache-busting query on every request, so it tested a fresh page and never the page a returning browser holds. Two rows of the entries above are also corrected here: the site's PDF is the build of the arXiv bundle, with the text and every page's pixels of the paper's own build, and it is not a byte copy of that build.
+
+Changes, commit `0675cd9`: the paper's `filename` is `covert_differential_treatment`, so its page, its PDF and its figure carry that name (`pdfFile` is no longer set on the entry). A new optional field, `aliases`, lists former filenames; the page generator writes a redirect page for each. The old PDF address and the old figure address serve copies of the same files.
+
+| # | Output | How verified | Result |
+|---|--------|--------------|--------|
+| 1 | papers/covert_differential_treatment.html | Equal to the old page as committed with the slug replaced (diff empty). Its PDF and figure targets exist | VERIFIED |
+| 2 | papers/instrumental_differential_treatment.html | Read whole: canonical link, `noindex`, meta refresh and script, all to the new page. Opened in headless Chrome, locally and live: the browser lands on the new page | VERIFIED |
+| 3 | index.html, all.html, differentialtreatment.html, sitemap.xml | Read every changed line: each link and figure address carries the new slug, and the sitemap lists the new page | VERIFIED |
+| 4 | No address is missing | Live, with plain requests as a browser sends them: the new and old page, the new and old PDF, the new and old figure, and the three list pages each answer 200 | VERIFIED |
+| 5 | The View PDF button | On the live new page the button resolves to `/pdfs/covert_differential_treatment.pdf`, which answers 200 with the PDF. The live old address was opened in headless Chrome and viewed: it shows the new page with the same button | VERIFIED |
+| 6 | The served files | Both PDF addresses and both figure addresses serve the repo's files byte for byte. The served PDF has 76 pages and the text of the paper's own build | VERIFIED |
+
+Live after push: commit 0675cd9 (HEAD == origin/main), checked at 03:37 UTC on 2026-12-10 without cache-busting queries. VERIFIED
