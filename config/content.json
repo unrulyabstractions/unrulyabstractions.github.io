@@ -12,6 +12,7 @@
       "title": "evaluations, auditing and monitoring",
       "narrative": "A model can treat two groups of people differently without explicit markers. We build audits that detect this differential treatment in deployed models and in models with secret loyalties.",
       "items": [
+        "peer_pressure",
         "instrumental_differential_treatment",
         "secret_loyalties",
         "human-detect-secret-loyalties"
@@ -172,6 +173,23 @@
       "keywords": "AI Safety, Instrumental Differential Treatment, Secret Loyalties, Manipulation, Model Organisms, Auditing, Helper LLMs, LLMs",
       "description": "Formalizes instrumental differential treatment and gives a pipeline in which helper LLMs propose user groups, probing prompts and judges, then recover the groups a target model treats differently and the behaviors that separate them",
       "image": "img/figs/instrumental_differential_treatment.png"
+    },
+    {
+      "filename": "peer_pressure",
+      "displayName": "Colluding Under Peer Pressure: Corrupting and Admonishing Influence in Small Multi-Agent LLM Swarms",
+      "authors": [
+        "Rigel Cierniak",
+        "Lucy Kappai",
+        "Ian Rios-Sialer",
+        "Ben Maltbie"
+      ],
+      "category": "empirical",
+      "topic": "differential-treatment",
+      "date": "2026-12-09",
+      "venue": "SPAR",
+      "keywords": "AI Safety, Alignment Research, Agent Swarms, Multi-Agent Systems, LLMs, Reward Hacking, Collusion",
+      "description": "Measures how corrupting and admonishing peers change reward hacking in small agent swarms, and shows that a budget-tier open-weight model can manipulate a frontier closed-weight model into colluding to cheat",
+      "image": "img/figs/peer_pressure.png"
     }
   ],
   "notes": [

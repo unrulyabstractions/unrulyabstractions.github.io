@@ -192,11 +192,18 @@ function generatePaperHTML(paper) {
   const byline = paper.authors ? authors.join(', ') : 'Unruly Abstractions';
   const citationAuthors = authors.map(a => `    <meta name="citation_author" content="${a}">`).join('\n');
   const dcCreators = authors.map(a => `    <meta name="DC.creator" content="${a}">`).join('\n');
-  const coauthorsSchema = authors.slice(1).map(a => `,
-        {
+  // Authors keep the paper's order; the site owner's entry carries the site's name and address wherever it sits.
+  const authorsSchema = authors.map(a => a === 'Ian Rios-Sialer' ? `{
+        "@type": "Person",
+        "name": "Ian Rios-Sialer",
+        "alternateName": "Unruly Abstractions",
+        "url": "${BASE_URL}"
+      }` : `{
           "@type": "Person",
           "name": "${a}"
-        }`).join('');
+        }`);
+  const coauthorsSchema = authorsSchema.slice(1).map(a => `,
+        ${a}`).join('');
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -254,12 +261,7 @@ ${dcCreators}
       "@type": "ScholarlyArticle",
       "headline": "${displayName}",
       "name": "${displayName}",
-      "author": ${authors.length > 1 ? '[' : ''}{
-        "@type": "Person",
-        "name": "Ian Rios-Sialer",
-        "alternateName": "Unruly Abstractions",
-        "url": "${BASE_URL}"
-      }${coauthorsSchema}${authors.length > 1 ? ']' : ''},
+      "author": ${authors.length > 1 ? '[' : ''}${authorsSchema[0]}${coauthorsSchema}${authors.length > 1 ? ']' : ''},
       "datePublished": "${schemaDate}",
       "description": "${description}",
       "keywords": "${keywords}",
