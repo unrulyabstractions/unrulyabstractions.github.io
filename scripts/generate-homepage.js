@@ -99,6 +99,18 @@ function venueList(entry) {
 }
 
 /**
+ * Venue tags as HTML. An entry with `venueUrl` links its tags to the venue's
+ * page; the others stay plain labels.
+ */
+function venueTagsHTML(entry, cls) {
+  return venueList(entry)
+    .map(v => entry.venueUrl
+      ? `<a class="${cls}" href="${esc(entry.venueUrl)}"${linkAttrs(entry.venueUrl)}>${esc(v)}</a>`
+      : `<span class="${cls}">${esc(v)}</span>`)
+    .join('');
+}
+
+/**
  * Title link target: papers go to their landing page, notes go out.
  * A paper marked noPdf with an external url links straight out too.
  */
@@ -171,9 +183,7 @@ function thumbHTML(entry, href) {
 /** Homepage entry: figure thumb, title, one meta line. */
 function renderThreadEntry(entry) {
   const href = titleHref(entry);
-  const venues = venueList(entry)
-    .map(v => `<span class="ua-row__venue">${esc(v)}</span>`)
-    .join('');
+  const venues = venueTagsHTML(entry, 'ua-row__venue');
   return `                <li class="ua-row">
                     ${thumbHTML(entry, href)}
                     <div class="ua-row__body">
@@ -217,9 +227,7 @@ function renderListRow(entry, tone) {
                         <div class="ua-item__head">
                             <a class="ua-item__title" href="${esc(href)}"${linkAttrs(href)}>${esc(entry.displayName)}</a>
                             <div class="ua-item__meta">
-                                <span class="ua-item__venues">${venueList(entry)
-                                  .map(v => `<span class="ua-item__venue">${esc(v)}</span>`)
-                                  .join('')}</span>
+                                <span class="ua-item__venues">${venueTagsHTML(entry, 'ua-item__venue')}</span>
                                 <span class="ua-item__date">${esc(formatDisplayDate(entry))}</span>
                             </div>
                         </div>
@@ -601,7 +609,10 @@ ${SHARED_CSS}
             padding: 0.1rem 0.5rem;
             border-radius: 4px;
             white-space: nowrap;
+            text-decoration: none;
         }
+
+        a.ua-row__venue:hover { text-decoration: underline; }
 
         .ua-row__date { margin-left: 0.35rem; }
 
@@ -823,7 +834,10 @@ ${SHARED_CSS}
             background: var(--t-wash);
             padding: 0.1rem 0.5rem;
             border-radius: 4px;
+            text-decoration: none;
         }
+
+        a.ua-item__venue:hover { text-decoration: underline; }
 
         .ua-item__date { color: var(--ua-ink-faint); }
 

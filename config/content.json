@@ -1,5 +1,5 @@
 {
-  "_comment": "Content configuration for Unruly Abstractions website. Papers and notes keep a 'topic' field for the legacy topic pages (llmbias.html, interpretability.html, differentialtreatment.html). The homepage is generated from 'threads': each thread names its members by paper 'filename' or note 'id'. 'venue' overrides the badge shown for an entry; otherwise it is derived from the url (arXiv, LessWrong) or defaults to preprint. Run scripts/generate-homepage.js (or npm run deploy) after editing.",
+  "_comment": "Content configuration for Unruly Abstractions website. Papers and notes keep a 'topic' field for the legacy topic pages (llmbias.html, interpretability.html, differentialtreatment.html). The homepage is generated from 'threads': each thread names its members by paper 'filename' or note 'id'. 'venue' overrides the badge shown for an entry; otherwise it is derived from the url (arXiv, LessWrong) or defaults to preprint. 'venueUrl' makes the badge a link to the venue's page. Run scripts/generate-homepage.js (or npm run deploy) after editing.",
   "about": {
     "name": "unruly abstractions",
     "interests": "interpretability · evals · llm bias",
@@ -156,6 +156,8 @@
       "category": "empirical",
       "topic": "interpretability",
       "date": "2026-10-04",
+      "venue": "IASEAI '27",
+      "venueUrl": "https://www.iaseai.org/our-programs/iaseai27",
       "keywords": "AI Safety, Emergent Misalignment, Persona Features, Assistant Axis, Fine-Tuning, Activation Steering, Model Organisms, LLMs",
       "description": "Tracks how narrow fine-tuning transforms the persona cloud and assistant axis, and shows that misalignment rises as the assistant detaches from the cast in Qwen LoRA model organisms",
       "image": "img/figs/breaking_character.png"
@@ -170,6 +172,8 @@
       "category": "theoretical + empirical",
       "topic": "differential-treatment",
       "date": "2026-10-04",
+      "venue": "IASEAI '27",
+      "venueUrl": "https://www.iaseai.org/our-programs/iaseai27",
       "keywords": "AI Safety, Instrumental Differential Treatment, Secret Loyalties, Manipulation, Model Organisms, Auditing, Helper LLMs, LLMs",
       "description": "Formalizes instrumental differential treatment and gives a pipeline in which helper LLMs propose user groups, probing prompts and judges, then recover the groups a target model treats differently and the behaviors that separate them",
       "image": "img/figs/instrumental_differential_treatment.png"
