@@ -39,9 +39,7 @@
       "items": [
         "differential_treatment",
         "homogenization",
-        "spanish-bias",
-        "diversity",
-        "xenoreprod"
+        "spanish-bias"
       ]
     }
   ],
@@ -60,41 +58,24 @@
       "image": "img/figs/wanderings.png"
     },
     {
-      "filename": "xenoreprod",
-      "displayName": "Xenoreproduction: AI Safety against Homogenization",
-      "category": "theoretical",
-      "topic": "llm-bias",
-      "date": "2025-12-05",
-      "venue": "Queer in AI @ EurIPS",
-      "url": "https://www.queerinai.com/eurips-2025",
-      "slides": "https://docs.google.com/presentation/d/1ahubDLAq-m3jcCRdpu_Oq3xW2ka_hR9cQYe3ob1BwMM/present",
-      "keywords": "AI Safety, AI Alignment, Xenoreproduction, Homogenization, Diversity",
-      "description": "Exploring diversity and alternative modes of reproduction as an AI safety objective",
-      "image": "img/figs/xenoreprod.png"
-    },
-    {
-      "filename": "diversity",
-      "displayName": "Structure-Aware Diversity Pursuit as an AI Safety Strategy",
-      "category": "theoretical",
-      "topic": "llm-bias",
-      "date": "2026-05",
-      "url": "https://tais2026.cc/proceedings/riossialer-structureaware-diversity",
-      "venue": "TAIS 2026",
-      "keywords": "AI Safety, Diversity, Homogenization, Xeno-reproduction, LLMs, Mode Collapse",
-      "description": "Formalizing xeno-reproduction as structure-aware diversity pursuit to mitigate homogenization in generative AI",
-      "image": "img/figs/diversity.png",
-      "pdfUrl": "https://tais2026.cc/s/paper-5.pdf"
-    },
-    {
       "filename": "homogenization",
+      "aliases": ["diversity", "xenoreprod"],
       "displayName": "The Homogenization Problem in LLMs: Towards Meaningful Diversity in AI Safety",
       "category": "theoretical + empirical",
       "topic": "llm-bias",
       "date": "2026-07",
       "venue": [
         "Pluralistic Alignment @ ICML",
-        "Culture x AI @ ICML"
+        "Culture x AI @ ICML",
+        "TAIS 2026",
+        "Queer in AI @ EurIPS"
       ],
+      "venueUrl": {
+        "Pluralistic Alignment @ ICML": "https://pluralistic-alignment.github.io/",
+        "Culture x AI @ ICML": "https://icml.cc/virtual/2026/workshop/54085",
+        "TAIS 2026": "https://tais2026.cc/proceedings/riossialer-structureaware-diversity",
+        "Queer in AI @ EurIPS": "https://www.queerinai.com/eurips-2025"
+      },
       "url": "https://arxiv.org/abs/2601.06116",
       "extraLinks": [
         {
@@ -104,6 +85,14 @@
         {
           "label": "culture x ai",
           "url": "https://icml.cc/virtual/2026/workshop/54085"
+        },
+        {
+          "label": "eurips version",
+          "url": "pdfs/xenoreprod.pdf"
+        },
+        {
+          "label": "eurips slides",
+          "url": "https://docs.google.com/presentation/d/1ahubDLAq-m3jcCRdpu_Oq3xW2ka_hR9cQYe3ob1BwMM/present"
         }
       ],
       "keywords": "AI Safety, Mode Collapse, Generative AI, LLMs, Bias, Diversity, Queer Theory, Xeno-reproduction, Normativity",
