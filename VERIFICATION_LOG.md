@@ -500,3 +500,18 @@ Commit `310b2c5`: "Structure-Aware Diversity Pursuit as an AI Safety Strategy" (
 | 7 | `sitemap.xml` | The two old pages and their two PDFs are no longer listed | VERIFIED |
 
 Live after push: commit 310b2c5 (HEAD == origin/main), checked at 04:13 UTC on 2026-12-10 without cache-busting queries: the seven pages above equal the repo's files. VERIFIED
+
+
+## 2026-12-09: the Peer Pressure PDF without draft notes
+
+Commit `5d79add` replaces `pdfs/peer_pressure.pdf`. The file from commit `1d4e5c4` printed five draft notes: a grey sentence and a red "[Ian: ...]" in the abstract, and three orange notes in the results and the discussion. The new file is a build of the Overleaf download in `papers/SPAR_Project` with the note switch on. The authors keep the paper's order (Rigel, Lucy, Ian, Ben); the arXiv bundle alone carries the order the owner asked for there. Ghostscript resamples the figures to 250 ppi.
+
+| # | Output | How verified | Result |
+|---|--------|--------------|--------|
+| 1 | The build | `latexmk` exit 0; 30 pages; log has 0 errors, 0 undefined, 0 overfull. The only source changes are the live `\def\xoff{}` and hidden macros that take the space after a note | VERIFIED |
+| 2 | Same paper as before | Word by word against the file it replaces: the differences are the five notes, and the names of big math operators in the text layer | VERIFIED |
+| 3 | `pdfs/peer_pressure.pdf` | 4,023,618 bytes (was 10,517,953), 30 pages, PDF 1.5, every font embedded, 80 images at 239 to 257 ppi. Same characters and counts as the build. Every page compared with the build at 60 dpi: the largest mean difference is 1.3 of 255, on a page of figures. I viewed page 1 and page 7 | VERIFIED |
+| 4 | No note prints | The five notes' words: 0 hits in the new file's text, 4 in the file it replaces | VERIFIED |
+| 5 | Scholar size check | `npm run deploy` no longer warns for this paper. It still warns for two files above 5 MB: the CDT paper (5.70 MB, all vector figures) and `temporalpref.pdf` | VERIFIED (warning read) |
+
+Live after push: commit 5d79add (HEAD == origin/main), checked at 04:20 UTC on 2026-12-10 with a plain request: the live file is byte-identical to the repo's, and the landing page links to it. VERIFIED
