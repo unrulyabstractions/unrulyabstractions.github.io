@@ -515,3 +515,20 @@ Commit `5d79add` replaces `pdfs/peer_pressure.pdf`. The file from commit `1d4e5c
 | 5 | Scholar size check | `npm run deploy` no longer warns for this paper. It still warns for two files above 5 MB: the CDT paper (5.70 MB, all vector figures) and `temporalpref.pdf` | VERIFIED (warning read) |
 
 Live after push: commit 5d79add (HEAD == origin/main), checked at 04:20 UTC on 2026-12-10 with a plain request: the live file is byte-identical to the repo's, and the landing page links to it. VERIFIED
+
+
+### Independent verifier, 2026-12-09: the author block, the merged entry and the Peer Pressure PDF
+
+The `verifier` agent checked the live site at commit `54e41ea` with plain requests and headless Chrome. Each negative search had a positive control.
+
+| # | Claim | Its evidence | Result |
+|---|-------|--------------|--------|
+| 1 | Repo state | HEAD equals origin/main. Only `.DS_Store`, `img/.DS_Store` and `pdfs/temporalpref.pdf` are uncommitted | VERIFIED |
+| 2 | `pdfs/breaking_character.pdf` | Live file byte-identical to the repo's: 4,920,170 bytes, 45 pages. It viewed page 1: three lines under the name | VERIFIED |
+| 3 | `pdfs/peer_pressure.pdf` | Live file byte-identical: 4,023,618 bytes, 30 pages, 14 of 14 fonts embedded, authors in the paper's order. No note prints. The file it replaces prints five notes (my row above counts four lines of text, because two notes share a line) | VERIFIED |
+| 4 | One Homogenization row | `index.html`, `all.html` and `llmbias.html` live equal the repo. Each has one row with four linked tags and neither old title. It viewed Chrome screenshots of the three rows | VERIFIED |
+| 5 | The four tag links | Each answers 200, with the venue's page title | VERIFIED |
+| 6 | Old addresses | Both old pages land on the Homogenization page in Chrome. Both old PDFs answer 200 as PDFs. The sitemap lists neither old page | VERIFIED |
+| 7 | No link to the old pages | 0 in all 21 tracked HTML files, fetched live. The versions before the merge had 4 per old page | VERIFIED |
+
+Two remarks of the agent stand. The paper prints a leftover sentence on page 25 ("so here is its twin:"), which comes from the authors' source and is reported to the owner. `GOOGLE_SCHOLAR_OPTIMIZATION.md`, a report of 2026-11-28, still names `papers/xenoreprod.html`; that address now redirects.
