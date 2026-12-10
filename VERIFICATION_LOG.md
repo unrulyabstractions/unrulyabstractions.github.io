@@ -479,3 +479,24 @@ The entry's abstract line and keywords still named instrumental differential tre
 | 6 | Independent verifier | The `verifier` agent requested the live files plainly and compared bytes: both PDF addresses equal the bundle's build, the new page answers 200 and its View PDF target answers 200, its abstract line holds no "instrumental", the old page redirects, every link on the three list pages points at the new page, and the seven live files equal the repo's HEAD. The server sends `max-age=600`. It did not use a browser | VERIFIED |
 
 Live after push: commit d86a405 (HEAD == origin/main), checked at 03:53 UTC on 2026-12-10 without cache-busting queries. VERIFIED
+
+
+## 2026-12-09: Breaking Character's author block, and one entry for the Homogenization paper
+
+Two changes the owner asked for.
+
+Commit `9e91815`: `pdfs/breaking_character.pdf` is rebuilt. The author block puts the affiliation and the location on separate lines.
+
+Commit `310b2c5`: "Structure-Aware Diversity Pursuit as an AI Safety Strategy" (`diversity`) and "Xenoreproduction: AI Safety against Homogenization" (`xenoreprod`) are earlier versions of the Homogenization paper, so their entries merge into `homogenization`. The entry lists four tags, each with its link through `venueUrl`: the two it had, then "TAIS 2026" and "Queer in AI @ EurIPS" with the links of the old entries. `aliases` holds the two old filenames. Two list-page links keep what would have no link left: the EurIPS version's PDF and its slides.
+
+| # | Output | How verified | Result |
+|---|--------|--------------|--------|
+| 1 | `pdfs/breaking_character.pdf` | 4,920,170 bytes, 45 pages, fonts embedded, the character count of the bundle's PDF. Page 1 viewed: three lines under the name. Live file byte-identical at 04:09 UTC, plain request | VERIFIED |
+| 2 | `config/content.json` | Read back: the two old entries and their two thread items are gone; the Homogenization entry holds `aliases`, four `venue` tags, four `venueUrl` links and four `extraLinks` | VERIFIED |
+| 3 | `index.html`, `all.html`, `llmbias.html` | Read the regenerated row on each: four linked tags, and no link to `papers/diversity.html` or `papers/xenoreprod.html` anywhere. The homepage row viewed in headless Chrome: four tags, the date wraps to a second line at 1300 px | VERIFIED |
+| 4 | `papers/diversity.html`, `papers/xenoreprod.html` | Redirect pages to `papers/homogenization.html`. The live `xenoreprod` address opened in headless Chrome lands on the Homogenization page | VERIFIED |
+| 5 | Old files | `pdfs/diversity.pdf`, `pdfs/xenoreprod.pdf` and both figures answer 200 and equal the repo's files | VERIFIED |
+| 6 | The four tag links | Each target answers 200 | VERIFIED |
+| 7 | `sitemap.xml` | The two old pages and their two PDFs are no longer listed | VERIFIED |
+
+Live after push: commit 310b2c5 (HEAD == origin/main), checked at 04:13 UTC on 2026-12-10 without cache-busting queries: the seven pages above equal the repo's files. VERIFIED
