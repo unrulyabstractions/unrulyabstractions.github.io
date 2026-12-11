@@ -564,3 +564,13 @@ Update, the same night: an independent check of the paper found that the cut had
 | `pdfs/covert_differential_treatment.pdf` | It is `papers/arxiv/cdt.pdf`, the PDF that the arXiv bundle `cdt.zip` (sha256 `9ac1d6e0d257`) compiles to: 5,979,631 bytes, 76 pages, sha256 `c84378488759`, every font embedded, "IASEAI" 0 times, "??" 0 times. Its words equal the camera-ready build's except the venue notice and the acknowledgement. | VERIFIED |
 | `npm run deploy` | Exit 0. It changed no generated page. | VERIFIED |
 | The live file | A plain request at 06:19 UTC on 2026-12-10 returned 200 and a file byte-identical to the repo's. A request one minute earlier still returned the file of `b58d4c3`. | VERIFIED |
+
+## 2026-12-11: Wanderings paper, the gaps found by the Lean formalization
+
+Changes: `pdfs/wanderings.pdf` replaced by a build that closes the eight gaps listed in the Lean formalization's `STATUS.md` (one short passage each in Sections 6 and 7, and one clause in footnote 32). The paper goes from 63 to 64 pages. The date stays October 08, 2025. `papers/wanderings.html` states nothing these fixes changed, so it is untouched; `npm run deploy` was not run, because no data the generator reads changed. The full record is in the paper's own `VERIFICATION_LOG.md`.
+
+| Output | How verified | Result |
+|---|---|---|
+| The file replaced | Before the copy it had sha256 `5b9ce4073a33`, the build of the entry of 2026-11-10. | VERIFIED |
+| `pdfs/wanderings.pdf` | 1,263,627 bytes, 64 pages, tagged, sha256 `ff1745885115`, equal to the checked build. Pages 1 to 20 and 22 are pixel-identical to the previous version, and pages 46 to 64 hold the text of old pages 45 to 63. Pages 21 and 23 to 45 viewed. veraPDF not run (no Java runtime). | VERIFIED, except PDF/UA-1 UNVERIFIED |
+| Not part of this change | `pdfs/idt.pdf`, `pdfs/idt_technical_supplement.pdf` and `pdfs/instrumental_differential_treatment.pdf` are deleted in the main working folder, and `pdfs/temporalpref.pdf` and two `.DS_Store` files are modified there. This commit was made in a separate worktree and touches none of them. | UNVERIFIED (left as found) |
