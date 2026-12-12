@@ -586,3 +586,13 @@ Changes: `pdfs/wanderings.pdf` replaced by a build in which the nine sentences a
 | `pdfs/wanderings.pdf` | 1,263,123 bytes, 64 pages, tagged, sha256 `e55fb5eedbe2`, equal to the checked build. Only pages 23, 25, 26, 27, 31, 35, 36 and 41 differ from the previous version, and I viewed each of them. veraPDF not run (no Java runtime). | VERIFIED, except PDF/UA-1 UNVERIFIED |
 | Not part of this change | The deleted `pdfs/idt*.pdf` and `pdfs/instrumental_differential_treatment.pdf`, the modified `pdfs/temporalpref.pdf` and the two `.DS_Store` files in the main working folder. This commit was made in a separate worktree and touches none of them. | UNVERIFIED (left as found) |
 | The live file | Commit `7701a27` pushed; `git ls-remote origin main` returns it. The first poll of https://www.unrulyabstractions.com/pdfs/wanderings.pdf served the old file (`ff1745885115`), the second the new one, at 11:41 UTC on 2026-12-11. A plain request to https://unrulyabstractions.com/pdfs/wanderings.pdf (redirected to www) then returned 200 and 1,263,123 bytes, byte-identical to the pushed file, 64 pages. | VERIFIED |
+
+## 2026-12-11: Wanderings paper, the Lean proposals P1 to P3 and P5 to P12
+
+Changes: `pdfs/wanderings.pdf` replaced by a build that applies eleven proposals from the Lean formalization (paper repository commit `1ac073c`, logged in `1283c51`). The key one asks the proxy's state category to be codiscrete, so the gaps of interventional faithfulness exist, and notes that the pasting axiom (6.18) then always holds. P4 is not applied. The paper stays at 64 pages. `papers/wanderings.html` is untouched and `npm run deploy` was not run, because no data the generator reads changed. The full record is in the paper's own `VERIFICATION_LOG.md`.
+
+| Output | How verified | Result |
+|---|---|---|
+| The file replaced | Before the copy it had sha256 `e55fb5eedbe2`, the build of the entry above. | VERIFIED |
+| `pdfs/wanderings.pdf` | 1,271,439 bytes, 64 pages, tagged, sha256 `260d73a17c0f`, equal to the checked build. Only pages 17, 25, 27, 28, 31 to 38 and 41 to 45 differ from the previous version, and I viewed each of them; so did an independent verifier agent. veraPDF not run (no Java runtime). | VERIFIED, except PDF/UA-1 UNVERIFIED |
+| Not part of this change | The deleted `pdfs/idt*.pdf` and `pdfs/instrumental_differential_treatment.pdf`, the modified `pdfs/temporalpref.pdf` and the two `.DS_Store` files in the main working folder. This commit was made in a separate worktree and touches none of them. | UNVERIFIED (left as found) |
