@@ -186,7 +186,7 @@
       "date": "2026-12-09",
       "venue": "SPAR",
       "keywords": "AI Safety, Alignment Research, Agent Swarms, Multi-Agent Systems, LLMs, Reward Hacking, Collusion",
-      "description": "Measures how corrupting and admonishing peers change reward hacking in small agent swarms, and shows that a budget-tier open-weight model can manipulate a frontier closed-weight model into colluding to cheat",
+      "description": "Measures how corrupting and admonishing peers change reward hacking in small agent swarms, and shows that a weaker open-weight model can manipulate a frontier closed-weight model into colluding to cheat",
       "image": "img/figs/peer_pressure.png"
     }
   ],
