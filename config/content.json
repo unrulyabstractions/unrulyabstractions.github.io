@@ -176,15 +176,16 @@
       "filename": "peer_pressure",
       "displayName": "Colluding Under Peer Pressure: How Hall Monitors and Bad Apples Influence Small Multi-Agent Swarms",
       "authors": [
-        "Rigel Cierniak",
-        "Lucy Kappai",
         "Ian Rios-Sialer",
+        "Lucy Kappai",
+        "Rigel Cierniak",
         "Ben Maltbie"
       ],
       "category": "empirical",
       "topic": "differential-treatment",
       "date": "2026-12-09",
       "venue": "SPAR",
+      "url": "https://arxiv.org/abs/2612.33157",
       "keywords": "AI Safety, Alignment Research, Agent Swarms, Multi-Agent Systems, LLMs, Reward Hacking, Collusion",
       "description": "Measures how hall monitor and bad apple peers change reward hacking in small agent swarms, and shows that a weaker open-weight model can manipulate a frontier closed-weight model into colluding to cheat",
       "image": "img/figs/peer_pressure.png"

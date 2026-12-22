@@ -601,3 +601,7 @@ Changes: `pdfs/wanderings.pdf` replaced by a build that applies eleven proposals
 ## 2026-12-16: peer_pressure.pdf, one word of the abstract
 
 "a budget-tier open-weight model" is now "a weaker open-weight model". Built from papers/SPAR_Project: 42 pages, rc 0. The text differs from the previous live file in that sentence alone and, at 50 dpi, only page 1's pixels differ; I viewed page 1. sha256 8c50a31889e0. VERIFIED. The other modified files of the working folder are left as found.
+
+## 2026-12-22: peer_pressure, arXiv link and author order
+
+The entry links to https://arxiv.org/abs/2612.33157, whose record I read: this paper, version 1 of 2026-12-10, under its earlier title. The authors now stand in the arXiv order (Ian, Lucy, Rigel, Ben), on the page and in `pdfs/peer_pressure.pdf` (sha256 a29b6aedc05c, 42 pages; only page 1 differs from the previous file). VERIFIED. The other modified files of the working folder are left as found.
